@@ -4,10 +4,10 @@
 
 | 遊戲 | 推出日期 | 新台幣 | 日圓 |
 |---|---|---|---|
-| 白銀之城 | 2026/12/14 | — | [JPY](https://sorakotori.github.io/gacha-cost/silver-palace-jpy.html) |
-| 藍色星原：旅謠 | 2026/11/26 | [TWD](https://sorakotori.github.io/gacha-cost/azur-promilia-twd.html) | — |
-| 明日方舟：終末地 | 2026/01/22 | — | [JPY](https://sorakotori.github.io/gacha-cost/arknights-endfield-jpy.html) |
-| 鳴潮 | 2024/05/23 | [TWD](https://sorakotori.github.io/gacha-cost/wuthering-waves-twd.html) | [JPY](https://sorakotori.github.io/gacha-cost/wuthering-waves-jpy.html) |
+| 白銀之城 | 2026/12/14 | — | JPY |
+| 藍色星原：旅謠 | 2026/11/26 | TWD | — |
+| 明日方舟：終末地 | 2026/01/22 | — | JPY |
+| 鳴潮 | 2024/05/23 | TWD | JPY |
 
 ## 分析原則
 
