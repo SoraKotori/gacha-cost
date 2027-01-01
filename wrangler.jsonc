@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gacha-cost",
   "compatibility_date": "2027-01-01",
+  "previews": {},
   "assets": {
     "directory": "./docs"
   }
