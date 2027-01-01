@@ -67,7 +67,7 @@ footer a{display:inline-block;margin-right:14px}
 <h2>商品限購與年度明細</h2><p>金額以新台幣計，資源為每份數量。灰字商品不列入曲線。下表列出全年預計可購份數，累計可超出圖表上限。</p>
 <p>星虹已按 1：1 換算為虹晶，每 160 虹晶折算 1 抽。</p>
 <div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">購買限制</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">虹晶</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
-<footer><b>商品與週期說明</b>　月卡每張 30 天，全年按分次續購共 12 張、領滿 360 天估算。豪華版遊記、吉運禮匣與天工造物系列均按每版本各 1 次估算。全年按 9 個版本、12 個月及 52 週計算。啟程行篋三款各計一次。<br>
+<footer><b>商品與週期說明</b>　月卡每張 30 天，全年按分次續購共 12 張、領滿 360 天估算。豪華版遊記、吉運禮匣與天工造物系列均按每期各 1 次估算。全年按 9 期、12 個月及 52 週計算。啟程行篋三款各計一次。<br>
 <b>試算範圍</b>　每個儲值檔位的首儲優惠全年計 1 次，不預設年內再次重置。虹晶與星虹合計後只換算一次，計入武器抽數時也不會重複計算。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
 <b>圖表讀法</b>　第 01 圖是累計值，第 02 圖是當前商品的每元收益及每抽成本，第 03、04 圖分別顯示變化量與百分比。相同單價合併為一段。普通儲值用於延伸曲線，線段按比例估算，實際須購買整份商品。<br>
 <b>資料來源</b>　<a href="https://forum.gamer.com.tw/C.php?bsn=79865&amp;snA=682">巴哈姆特的台服禮包整理</a></footer>
@@ -75,7 +75,7 @@ footer a{display:inline-block;margin-right:14px}
 'use strict'
 const products=[
   {"name":"飛信訂約・餘吟（月卡）","price":170,"n":12,"units":3000,"c":0,"w":0,"rule":"可續購","kind":"cycle"},
-  {"name":"吉運禮匣","price":30,"n":9,"units":0,"c":1,"w":1,"rule":"每版本限 1 次","kind":"cycle"},
+  {"name":"吉運禮匣","price":30,"n":9,"units":0,"c":1,"w":1,"rule":"每期限購 1 次","kind":"cycle"},
   {"name":"啟程行篋・輕裝","price":30,"n":1,"units":300,"c":0,"w":0,"rule":"每帳號限 1 次","kind":"once"},
   {"name":"啟程行篋・雲遊","price":170,"n":1,"units":0,"c":5,"w":0,"rule":"每帳號限 1 次","kind":"once"},
   {"name":"啟程行篋・秘藏","price":760,"n":1,"units":0,"c":20,"w":0,"rule":"每帳號限 1 次","kind":"once"},
@@ -85,10 +85,10 @@ const products=[
   {"name":"390 元星虹首儲","price":390,"n":1,"units":1600,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
   {"name":"260 元星虹首儲","price":260,"n":1,"units":1060,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
   {"name":"60 元星虹首儲","price":60,"n":1,"units":240,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
-  {"name":"豪華版遊記（普通通行證）","price":330,"n":9,"units":680,"c":5,"w":0,"rule":"每版本限 1 次","kind":"cycle"},
-  {"name":"天工造物・尋星","price":330,"n":9,"units":500,"c":5,"w":0,"rule":"每版本限 1 次","kind":"cycle"},
-  {"name":"天工造物・片羽","price":330,"n":9,"units":500,"c":0,"w":5,"rule":"每版本限 1 次","kind":"cycle"},
-  {"name":"天工造物・問曜","price":760,"n":9,"units":1200,"c":10,"w":0,"rule":"每版本限 1 次","kind":"cycle"},
+  {"name":"豪華版遊記（普通通行證）","price":330,"n":9,"units":680,"c":5,"w":0,"rule":"每期限購 1 次","kind":"cycle"},
+  {"name":"天工造物・尋星","price":330,"n":9,"units":500,"c":5,"w":0,"rule":"每期限購 1 次","kind":"cycle"},
+  {"name":"天工造物・片羽","price":330,"n":9,"units":500,"c":0,"w":5,"rule":"每期限購 1 次","kind":"cycle"},
+  {"name":"天工造物・問曜","price":760,"n":9,"units":1200,"c":10,"w":0,"rule":"每期限購 1 次","kind":"cycle"},
   {"name":"璇璣商會觀測秘匣","price":590,"n":12,"units":500,"c":5,"w":5,"rule":"每月限 1 次","kind":"cycle"},
   {"name":"璇璣商會觀測錦囊","price":330,"n":52,"units":0,"c":6,"w":0,"rule":"每週限 1 次","kind":"cycle"},
   {"name":"2,000 元星虹普通儲值","price":2000,"n":0,"units":5600,"c":0,"w":0,"rule":"不限次數","kind":"regular"}
@@ -101,7 +101,7 @@ function calculate(includeWeapons,includeOnce){
    const bonus=r.kind==='bonus'&&!includeOnce
    const c=r.c-Number(bonus),w=r.w-Number(bonus)
    const pulls=r.units/unit+c+(includeWeapons?w/weaponUnit:0)
-   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'每版本限 1 次':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
+   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'每期限購 1 次':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
  }).sort((a,b)=>a.cost-b.cost)
  const regular=rows.find(r=>r.kind==='regular'),raw=[]
  let spend=0,total=0
