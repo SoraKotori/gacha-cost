@@ -30,7 +30,7 @@ input:checked{background:var(--sea)}
 input:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
 input:checked:before{transform:translateX(17px)}
 :focus-visible{outline:3px solid #be6208;outline-offset:3px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;border-radius:9px;margin:12px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;border-radius:9px;margin:12px 0 6px}
 .stats div{padding:10px 16px;background:white;color:#526476;font-size:13px}
 .stats strong{display:block;color:var(--sea);font-size:clamp(16px,2vw,23px)}
 #focus{font-size:14px;box-shadow:0 3px 10px #1232}
@@ -64,8 +64,8 @@ footer a{display:inline-block;margin-right:14px}
 <main id="grid"></main>
 <h2>各門檻的單次變化</h2><p>選取商品名稱可同步定位八張圖。每抽成本漲幅以切換前的單價為基準。</p>
 <div id="list" class="scroll"><table><thead><tr><th scope="col">原商品 → 下一項商品</th><th scope="col">累計支出</th><th scope="col">累計抽數</th><th scope="col">每元抽數降幅</th><th scope="col">每抽多付</th><th scope="col">成本漲幅</th></tr></thead><tbody></tbody></table></div>
-<h2>商品限購與年度明細</h2><p>金額以日圓計，資源為每份數量。灰字商品不列入曲線。橫向捲動可查看累計平均。下表列出全年預計可購份數，累計可超出圖表上限。</p>
-<div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">限購條件</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">通用資源</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th><th scope="col">累計平均／抽</th></tr></thead><tbody id="items"></tbody></table></div>
+<h2>商品限購與年度明細</h2><p>金額以日圓計，資源為每份數量。灰字商品不列入曲線。下表列出全年預計可購份數，累計可超出圖表上限。</p>
+<div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">限購條件</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">通用資源</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
 <footer><b>換算與週期</b>　每 160 反應釜晶體折算 1 抽，哲人石等量計入。審視彈與解謎彈分別計入角色與武器，排除演繹彈。新月的特許按 360 天領滿。首期約兩個月，全年暫估 6 期行令。引路的月輝按首期同時持有月卡及信標加送各 1 張限定券估算，關閉一次性商品時僅移除加贈。兩種特惠匣各計兩個販售期（截至 2027/01/04、01/25）。一般儲值含 1,600 贈石，依商城資料庫估算。<br>
 <b>試算範圍</b>　每檔首儲全年計 1 次，不預測額外重置。通用資源只計一次。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
 <b>圖表讀法</b>　第 01 圖是累計值，第 02 圖是當前商品的每元收益及每抽成本，第 03、04 圖分別顯示變化量與百分比。相同單價合併為一段。普通儲值用於延伸曲線，線段按比例估算，實際須購買整份商品。<br>
@@ -125,9 +125,9 @@ function render(){
 const {rows,raw,spend,total}=calculate(weapon.checked,once.checked)
 const num=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:3}),cash=n=>'¥'+num(n)
 document.querySelector('#mode').textContent=(weapon.checked?'角色＋武器':'純角色')+'　·　'+(once.checked?'含帳號一次性商品':'排除帳號一次性商品')+'　·　各檔首儲皆計一次'
-document.querySelector('#stats').innerHTML=[['限購商品年支出',cash(spend)],['合計等效抽數',num(total)],['平均每抽成本','¥'+(spend/total).toFixed(2)]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')
+document.querySelector('#stats').innerHTML=[['限購商品年支出',cash(spend)],['合計等效抽數',num(total)]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')
 document.querySelector('#caption').textContent='上方統計只含單價不高於普通儲值的適用限購商品。'+(spend>cap?'全年合計超出圖表上限，圖中僅顯示至 '+cash(cap)+'。':'超過 '+cash(spend)+' 的部分按普通儲值單價估算。')
-document.querySelector('#items').innerHTML=rows.map(r=>'<tr class="'+(r.skip?'skip':'')+'">'+[r.name,r.skip||r.status,r.rule,r.n||'按需',num(r.price),num(r.units),r.c,num(r.w),num(r.pulls),r.pulls?r.cost.toFixed(2):'—',...(r.spend?[num(r.n*r.price),num(r.spend),num(r.total),(r.spend/r.total).toFixed(2)]:['—','—','—','—'])].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')
+document.querySelector('#items').innerHTML=rows.map(r=>'<tr class="'+(r.skip?'skip':'')+'">'+[r.name,r.skip||r.status,r.rule,r.n||'按需',num(r.price),num(r.units),r.c,num(r.w),num(r.pulls),r.pulls?r.cost.toFixed(2):'—',...(r.spend?[num(r.n*r.price),num(r.spend),num(r.total)]:['—','—','—'])].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')
 let x=0,y=0;
 const seg=raw.map(([name,p,v])=>{const a=x,b=y;x+=p;y+=v;return {name,a,b,x,y,m:v/p}});
 const dots=seg.slice(0,-1).map((s,i)=>{let n=seg[i+1];return {...s,n,d:n.m-s.m,r:100*(1-n.m/s.m)}});
@@ -155,7 +155,7 @@ for(const btn of body.querySelectorAll('button'))btn.onclick=()=>pick(+btn.datas
 function pick(j){
 index=Math.max(0,Math.min(j,dots.length-1))
 const t=dots[index],v=labels(t);selected=t.x
-focus.innerHTML='<b>'+t.name+' → '+t.n.name+'</b><strong>累計 ¥'+fmt(t.x)+'，共 '+fmt(t.y)+' 抽 · 平均 ¥'+(t.x/t.y).toFixed(2)+'/抽</strong><span>單次切換　每 1 日圓抽數減少 '+v[6]+'　每抽成本增加 '+v[7]+'</span>'
+focus.innerHTML='<b>'+t.name+' → '+t.n.name+'</b><strong>累計 ¥'+fmt(t.x)+'，共 '+fmt(t.y)+' 抽</strong><span>單次切換　每 1 日圓抽數減少 '+v[6]+'　每抽成本增加 '+v[7]+'</span>'
 Array.from(body.rows).forEach((r,k)=>r.classList.toggle('active',k===index))
 for(const p of panels)p.mark(t,v[p.i])
 }
