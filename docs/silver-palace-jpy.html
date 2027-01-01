@@ -66,27 +66,27 @@ footer a{display:inline-block;margin-right:14px}
 <div id="list" class="scroll"><table><thead><tr><th scope="col">原商品 → 下一項商品</th><th scope="col">累計支出</th><th scope="col">累計抽數</th><th scope="col">每元抽數降幅</th><th scope="col">每抽多付</th><th scope="col">成本漲幅</th></tr></thead><tbody></tbody></table></div>
 <h2>商品限購與年度明細</h2><p>金額以日圓計，資源為每份數量。灰字商品不列入曲線。下表列出全年預計可購份數，累計可超出圖表上限。</p>
 <p>哲人石已按 1：1 換算為反應釜晶體，每 160 反應釜晶體折算 1 抽。</p>
-<div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">限購條件</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">反應釜晶體</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
-<footer><b>商品與週期說明</b>　審視彈與解謎彈分別計入角色與武器，排除演繹彈。新月的特許按 360 天領滿。本頁假設偵探行令隨版本更新。按首期約兩個月估算，全年共 6 次，含首期及後續 5 次。引路的月輝按首期同時持有月卡及信標加送各 1 張限定券估算，關閉一次性商品時僅移除加贈。兩種特惠匣各計兩個販售期（截至 2027/01/04、01/25）。一般儲值含 1,600 贈石，依商城資料庫估算。<br>
-<b>試算範圍</b>　每檔首儲全年計 1 次，不預測額外重置。哲人石與反應釜晶體合計後只換算一次，計入武器抽數時也不會重複計算。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
+<div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">購買限制</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">反應釜晶體</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
+<footer><b>商品與週期說明</b>　月卡每張 30 天，全年按分次續購共 12 張、領滿 360 天估算。審視彈與解謎彈分別計入角色與武器，排除演繹彈。本頁假設偵探行令隨版本更新。按首期約兩個月估算，全年共 6 次，含首期及後續 5 次。引路的月輝按首期同時持有月卡及信標加送各 1 張限定券估算，關閉一次性商品時僅移除加贈。兩種特惠匣只計入已列出的兩次販售（分別截至 2027/01/04、01/25），未推算後續版本。一般儲值含 1,600 贈石，依商城資料庫估算。<br>
+<b>試算範圍</b>　每個儲值檔位的首儲優惠全年計 1 次，不預設年內再次重置。哲人石與反應釜晶體合計後只換算一次，計入武器抽數時也不會重複計算。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
 <b>圖表讀法</b>　第 01 圖是累計值，第 02 圖是當前商品的每元收益及每抽成本，第 03、04 圖分別顯示變化量與百分比。相同單價合併為一段。普通儲值用於延伸曲線，線段按比例估算，實際須購買整份商品。<br>
 <b>資料來源</b>　<a href="https://forum.gamer.com.tw/C.php?bsn=82805&amp;snA=725">巴哈姆特原文</a> <a href="https://forum.gamer.com.tw/Co.php?bsn=82805&amp;sn=4525&amp;subbsn=1&amp;bPage=0">二樓日圓價格</a> <a href="https://silverpalace.elementagames.com/zh-tw/newsDetail?id=279">官方偵探行令公告</a> <a href="https://silverpalace.life/zh-hant/database/store/">SilverPalace.life 商城資料庫（贈石、限購與聯合獎勵）</a></footer>
 <script>
 'use strict'
 const products=[
-  {"name":"新月的特許（月卡）","price":610,"n":12,"units":3000,"c":0,"w":0,"rule":"每張 30 天","kind":"cycle"},
+  {"name":"新月的特許（月卡）","price":610,"n":12,"units":3000,"c":0,"w":0,"rule":"可續購","kind":"cycle"},
   {"name":"真理的信標＋引路的月輝","price":1220,"n":1,"units":680,"c":6,"w":1,"rule":"每版本限 1 次（首期加贈需持有月卡）","kind":"bonus"},
-  {"name":"啟幕珍賞","price":120,"n":1,"units":160,"c":0,"w":0,"rule":"帳號限購 1 次","kind":"once"},
+  {"name":"啟幕珍賞","price":120,"n":1,"units":160,"c":0,"w":0,"rule":"每帳號限 1 次","kind":"once"},
   {"name":"真理的信標（其餘期數）","price":1220,"n":5,"units":680,"c":5,"w":0,"rule":"每版本限 1 次","kind":"cycle"},
-  {"name":"6,480 哲人石首購","price":12000,"n":1,"units":12960,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"1,980 哲人石首購","price":3680,"n":1,"units":3960,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"3,280 哲人石首購","price":6100,"n":1,"units":6560,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"980 哲人石首購","price":1840,"n":1,"units":1960,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"60 哲人石首購","price":120,"n":1,"units":120,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"300 哲人石首購","price":610,"n":1,"units":600,"c":0,"w":0,"rule":"每檔雙倍 1 次","kind":"first"},
-  {"name":"真相審視之匣","price":1840,"n":2,"units":0,"c":10,"w":0,"rule":"每販售期 1 次","kind":"cycle"},
-  {"name":"解謎探真之匣","price":1840,"n":2,"units":0,"c":0,"w":10,"rule":"每販售期 1 次","kind":"cycle"},
-  {"name":"6,480 哲人石一般儲值","price":12000,"n":0,"units":8080,"c":0,"w":0,"rule":"可重複購買","kind":"regular"}
+  {"name":"6,480 哲人石首購","price":12000,"n":1,"units":12960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"1,980 哲人石首購","price":3680,"n":1,"units":3960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"3,280 哲人石首購","price":6100,"n":1,"units":6560,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"980 哲人石首購","price":1840,"n":1,"units":1960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"60 哲人石首購","price":120,"n":1,"units":120,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"300 哲人石首購","price":610,"n":1,"units":600,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"真相審視之匣","price":1840,"n":2,"units":0,"c":10,"w":0,"rule":"每次販售限 1 次","kind":"cycle"},
+  {"name":"解謎探真之匣","price":1840,"n":2,"units":0,"c":0,"w":10,"rule":"每次販售限 1 次","kind":"cycle"},
+  {"name":"6,480 哲人石一般儲值","price":12000,"n":0,"units":8080,"c":0,"w":0,"rule":"不限次數","kind":"regular"}
 ]
 const cap=240000, gap=4000, unit=160, weaponUnit=1
 const weapon=document.querySelector('#weapon'),once=document.querySelector('#once')
