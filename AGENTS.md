@@ -15,10 +15,8 @@
 
 推送開發分支會觸發 Cloudflare 建置。核對 Cloudflare 回報的分支與提交 SHA 是否對應 PR 最新版本，再檢查建置結果與預覽頁面。不可用正式部署代替預覽。
 
+部署架構、權限設定及故障排查詳見 [PERMISSIONS.md](PERMISSIONS.md)。
+
 ## 交付要求
 
 附上 PR 和對應的預覽連結，說明修改範圍。分別列出建置與部署結果、預覽網址是否可用、實際檢查的內容與未驗證項目。若沒有預覽網址，說明原因。
-
-## 按需閱讀
-
-涉及 GitHub 或 Cloudflare 授權、MCP 認證、部署設定、建置失敗或環境重建時，先閱讀 [PERMISSIONS.md](PERMISSIONS.md)。
