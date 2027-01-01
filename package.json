@@ -1,0 +1,7 @@
+{
+  "name": "gacha-cost",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
