@@ -83,7 +83,7 @@ const products=[
   {"name":"首儲 ¥3,000","price":3000,"n":1,"units":8550,"c":0,"w":0,"rule":"每檔 1 次 · 57＋57 顆","kind":"first"},
   {"name":"首儲 ¥1,800","price":1800,"n":1,"units":5100,"c":0,"w":0,"rule":"每檔 1 次 · 34＋34 顆","kind":"first"},
   {"name":"首儲 ¥1,200","price":1200,"n":1,"units":3150,"c":0,"w":0,"rule":"每檔 1 次 · 21＋21 顆","kind":"first"},
-  {"name":"協議通行證・協議定製","price":1220,"n":9,"units":2700,"c":0,"w":2400,"rule":"每版 1 次","kind":"cycle"},
+  {"name":"協議通行證・協議定製","price":1220,"n":9,"units":2700,"c":0,"w":2400,"rule":"每版本限 1 次","kind":"cycle"},
   {"name":"限定尋訪十連禮包","price":2200,"n":18,"units":0,"c":10,"w":0,"rule":"每適用卡池 1 次","kind":"cycle"},
   {"name":"協約起源禮包","price":4500,"n":9,"units":0,"c":10,"w":2000,"rule":"每版估 1 次","kind":"cycle"},
   {"name":"武庫配給特別包","price":2000,"n":18,"units":0,"c":0,"w":2000,"rule":"每適用卡池 1 次","kind":"cycle"},
@@ -99,7 +99,7 @@ function calculate(includeWeapons,includeOnce){
    const bonus=r.kind==='bonus'&&!includeOnce
    const c=r.c-Number(bonus),w=r.w-Number(bonus)
    const pulls=r.units/unit+c+(includeWeapons?w/weaponUnit:0)
-   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'首期，無加贈':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
+   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'每版本限 1 次':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
  }).sort((a,b)=>a.cost-b.cost)
  const regular=rows.find(r=>r.kind==='regular'),raw=[]
  let spend=0,total=0

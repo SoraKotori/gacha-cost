@@ -67,7 +67,7 @@ footer a{display:inline-block;margin-right:14px}
 <h2>商品限購與年度明細</h2><p>金額以日圓計，資源為每份數量。灰字商品不列入曲線。下表列出全年預計可購份數，累計可超出圖表上限。</p>
 <p>月相已按 1：1 換算為星聲，每 160 星聲折算 1 抽。</p>
 <div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">限購條件</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">星聲</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
-<footer><b>商品與週期說明</b>　浮金波紋與鑄潮波紋分別用於限定角色與武器。月卡分次續購，按 360 天領滿。寰宇頻道每版完成領獎，全年估算 9 版、18 個半版及 12 個月。依 4.0 價格與原方案週期推估。<br>
+<footer><b>商品與週期說明</b>　浮金波紋與鑄潮波紋分別用於限定角色與武器。月卡分次續購，按 360 天領滿。寰宇頻道按每版本領滿獎勵估算。標示「每版本限 2 次」的商品，上半期和下半期各限購 1 次。全年按 9 個版本估算，每項共 18 次。月度精選按全年 12 個月估算。依 4.0 價格與原方案週期推估。<br>
 <b>試算範圍</b>　每檔首儲全年計 1 次，不預測額外重置。月相與星聲合計後只換算一次，計入武器抽數時也不會重複計算。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
 <b>圖表讀法</b>　第 01 圖是累計值，第 02 圖是當前商品的每元收益及每抽成本，第 03、04 圖分別顯示變化量與百分比。相同單價合併為一段。普通儲值用於延伸曲線，線段按比例估算，實際須購買整份商品。<br>
 <b>資料來源</b>　<a href="https://forum.gamer.com.tw/C.php?bsn=74934&amp;snA=14470">巴哈姆特 4.0 日幣表（2026 年 12 月 22 日）</a> <a href="https://truth.bahamut.com.tw/s01/202612/forum/74934/209630e96a4343291ff1e65364a5ec0c.JPG">原表圖片</a> <a href="https://wuwa.icehe.life/pull-value">Wuwa Data Lab 購買週期</a> <a href="https://grecharge.com/zh-TW/blog/wuwa-top-up-cp-guide">台服上下半禮包紀錄</a> <a href="https://wutheringwaves.wiki.gg/wiki/Lunite_Subscription">月卡天數</a> <a href="https://wutheringwaves.wiki.gg/wiki/Bundles">月度禮包</a></footer>
@@ -75,17 +75,17 @@ footer a{display:inline-block;margin-right:14px}
 'use strict'
 const products=[
   {"name":"月相觀測卡（小月卡）","price":610,"n":12,"units":3000,"c":0,"w":0,"rule":"每張 30 天，分次續購","kind":"cycle"},
-  {"name":"寰宇頻道（大月卡）","price":1220,"n":9,"units":680,"c":5,"w":0,"rule":"每版本 1 次","kind":"cycle"},
+  {"name":"寰宇頻道（大月卡）","price":1220,"n":9,"units":680,"c":5,"w":0,"rule":"每版本限 1 次","kind":"cycle"},
   {"name":"首儲雙倍・6,480 月相","price":12000,"n":1,"units":12960,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
   {"name":"首儲雙倍・1,980 月相","price":3680,"n":1,"units":3960,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
   {"name":"首儲雙倍・3,280 月相","price":6100,"n":1,"units":6560,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
   {"name":"首儲雙倍・980 月相","price":1840,"n":1,"units":1960,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
   {"name":"首儲雙倍・60 月相","price":120,"n":1,"units":120,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
   {"name":"首儲雙倍・300 月相","price":610,"n":1,"units":600,"c":0,"w":0,"rule":"該面額 1 次","kind":"first"},
-  {"name":"柯林奇的浮金訂閱","price":1220,"n":18,"units":400,"c":5,"w":0,"rule":"每半版 1 次","kind":"cycle"},
-  {"name":"柯林奇的鑄潮訂閱","price":1220,"n":18,"units":400,"c":0,"w":5,"rule":"每半版 1 次","kind":"cycle"},
+  {"name":"柯林奇的浮金訂閱","price":1220,"n":18,"units":400,"c":5,"w":0,"rule":"每版本限 2 次","kind":"cycle"},
+  {"name":"柯林奇的鑄潮訂閱","price":1220,"n":18,"units":400,"c":0,"w":5,"rule":"每版本限 2 次","kind":"cycle"},
   {"name":"柯林奇的月度精選","price":2480,"n":12,"units":500,"c":5,"w":5,"rule":"每月 1 次","kind":"cycle"},
-  {"name":"柯林奇的浮金臻選","price":3680,"n":18,"units":500,"c":15,"w":0,"rule":"每半版 1 次","kind":"cycle"},
+  {"name":"柯林奇的浮金臻選","price":3680,"n":18,"units":500,"c":15,"w":0,"rule":"每版本限 2 次","kind":"cycle"},
   {"name":"普通儲值・6,480 月相","price":12000,"n":0,"units":8080,"c":0,"w":0,"rule":"可重複購買","kind":"regular"}
 ]
 const cap=240000, gap=4000, unit=160, weaponUnit=1
@@ -96,7 +96,7 @@ function calculate(includeWeapons,includeOnce){
    const bonus=r.kind==='bonus'&&!includeOnce
    const c=r.c-Number(bonus),w=r.w-Number(bonus)
    const pulls=r.units/unit+c+(includeWeapons?w/weaponUnit:0)
-   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'首期，無加贈':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
+   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'每版本限 1 次':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
  }).sort((a,b)=>a.cost-b.cost)
  const regular=rows.find(r=>r.kind==='regular'),raw=[]
  let spend=0,total=0
