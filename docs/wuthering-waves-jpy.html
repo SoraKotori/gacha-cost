@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鳴潮｜日圓年度儲值與抽卡成本</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1440px;padding:20px;background:#f4f6f8;color:#172c40;font:15px/1.55 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,3vw,30px)}p,footer{color:#4e6274;font-size:14px}header{margin-bottom:14px}
+#focus{position:sticky;top:0;z-index:2;background:#152e44;color:white;padding:11px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-radius:8px}
+#focus strong{color:#ffda87}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+section{border:1px solid #dce4e9;background:white;border-radius:10px;padding:12px 14px;min-width:0;color:var(--c)}
+h2{font-size:16px}output{font-size:16px;font-weight:600;color:#172c40}svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}svg text{font:12px system-ui;fill:#475d70}
+table{border-collapse:collapse;background:white;font-size:14px;width:100%;white-space:nowrap}td,th{padding:7px 12px;text-align:right;border-bottom:1px solid #dee6ec}td:first-child,th:first-child{text-align:left}th{background:#e4ebef}tr.active{background:#fff0c9}button{color:#145374;background:none;border:none;font:inherit;cursor:pointer;text-align:left;padding:3px}button:hover{text-decoration:underline}a{color:#11645f}
+@media(max-width:820px){#grid{grid-template-columns:1fr}body{padding:9px}section{padding:10px}#focus{font-size:14px}}
+@media print{#focus{position:static}section,tr{break-inside:avoid}#list{overflow:visible}table{font-size:10px}td,th{padding:3px}}
+
+:root{--ink:#152e44;--sea:#006f71;--border:#d6e1e8}
+body{max-width:1320px;background:#f5f8fa;color:var(--ink);padding:20px 4vw 46px}
+nav,.bar,.options,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+nav{justify-content:space-between;border-bottom:1px solid var(--border);padding:0 0 14px;margin-bottom:22px;font-size:14px}
+nav a,.open{font-weight:700;color:var(--sea);text-decoration:none}
+nav a:hover,.open:hover{text-decoration:underline}
+small,nav span{color:#57697b;font-size:13px}
+h1{letter-spacing:.02em;margin:6px 0}
+h2{font-size:18px;margin:22px 0 6px}
+section h2{font-size:16px;margin:0}
+.options{margin:16px 0 10px;align-items:flex-start}
+label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
+label small{display:block;font-weight:400}
+input{appearance:none;width:40px;height:23px;flex:none;background:#738193;border-radius:20px;padding:3px;margin:1px;cursor:pointer}
+input:checked{background:var(--sea)}
+input:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
+input:checked:before{transform:translateX(17px)}
+:focus-visible{outline:3px solid #be6208;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;border-radius:9px;margin:12px 0 6px}
+.stats div{padding:10px 16px;background:white;color:#526476;font-size:13px}
+.stats strong{display:block;color:var(--sea);font-size:clamp(16px,2vw,23px)}
+#focus{font-size:14px;box-shadow:0 3px 10px #1232}
+#focus b{flex:1 1 34%}
+#grid section{box-shadow:0 2px 5px #1222}
+#grid output{font-size:14px}
+.groupRead{font-size:13px;min-height:22px}
+.scroll{overflow-x:auto;overflow-y:hidden;border-radius:8px;border:1px solid var(--border);margin:10px 0}
+.scroll thead{position:relative;z-index:1}
+@media print{.scroll{overflow:visible}.scroll thead{transform:none!important}}
+td:first-child{white-space:normal;min-width:165px}
+td:nth-child(2){color:#086860}
+tr.skip td{color:#6b7280;background:#f6f7f9}
+footer{line-height:1.9}
+footer a{display:inline-block;margin-right:14px}
+
+@media(max-width:820px){body{padding:12px}#focus{gap:3px;padding:9px;position:static}#focus b{flex-basis:100%}.stats div{padding:8px 5px}.stats strong{font-size:15px}section{padding:10px 6px}td,th{padding:7px}.options{gap:10px}nav{gap:8px;margin-bottom:12px}}
+</style></head>
+<body>
+<nav><a href="index.html">← 所有遊戲</a><a href="wuthering-waves-twd.html">切換至新台幣版 →</a><span>4.0　·　頁面更新 2027/01/01</span></nav>
+<header><h1>鳴潮｜日圓版</h1>
+<p>年度抽卡成本試算　·　支出上限 ¥240,000。依每抽成本由低到高排列，月卡與通行證皆假設領滿。</p>
+<p style="margin-top:6px"><b>價格來源</b>　日本官方儲值中心說明 PC 與手機的月相、月相觀測卡基本價格相同。其他禮包及通行證暫依 4.0 日圓表，PC 售價尚待確認。<a href="https://www.midasbuy.com/midasbuy/jp/buy/wuwa?from=__mds_buy_gamewith">日本儲值中心說明</a></p><div class="options">
+<label><input type="checkbox" role="switch" id="weapon" checked><span>計入武器抽數<small>角色與武器每抽等價，關閉後只計角色抽。</small></span></label>
+<label><input type="checkbox" role="switch" id="once" checked><span>計入帳號限購一次的商品<small>首儲優惠不受此設定影響。</small></span></label>
+</div><p id="mode"></p><div class="stats" id="stats" aria-live="polite"></div>
+<p id="caption"></p></header>
+<div id="focus" aria-live="polite"></div>
+<p style="margin-top:10px">移動滑鼠、輕點圖表或按 ← → 比較相鄰門檻。左圖以支出為橫軸，右圖以抽數為橫軸。四種情境沿用相同刻度。</p>
+<p>第 03、04 圖的細線表示單次切換。相鄰門檻支出差距在 4,000 日圓內時，紫色區間以首尾價格計算整組變化，方便看出連續小幅漲價的影響。</p>
+<main id="grid"></main>
+<h2>各門檻的單次變化</h2><p>選取商品名稱可同步定位八張圖。每抽成本漲幅以切換前的單價為基準。</p>
+<div id="list" class="scroll"><table><thead><tr><th scope="col">原商品 → 下一項商品</th><th scope="col">累計支出</th><th scope="col">累計抽數</th><th scope="col">每元抽數降幅</th><th scope="col">每抽多付</th><th scope="col">成本漲幅</th></tr></thead><tbody></tbody></table></div>
+<h2>商品限購與年度明細</h2><p>金額以日圓計，資源為每份數量。灰字商品不列入曲線。下表列出全年預計可購份數，累計可超出圖表上限。</p>
+<p>月相已按 1：1 換算為星聲，每 160 星聲折算 1 抽。</p>
+<div class="scroll"><table><thead><tr><th scope="col">商品</th><th scope="col">狀態</th><th scope="col">購買限制</th><th scope="col">年購次數</th><th scope="col">單價</th><th scope="col">星聲</th><th scope="col">角色券</th><th scope="col">武器券</th><th scope="col">每份等效抽數</th><th scope="col">每抽成本</th><th scope="col">年支出</th><th scope="col">累計支出</th><th scope="col">累計抽數</th></tr></thead><tbody id="items"></tbody></table></div>
+<footer><b>商品與週期說明</b>　月卡每張 30 天，全年按分次續購共 12 張、領滿 360 天估算。浮金波紋與鑄潮波紋分別用於限定角色與武器。寰宇頻道按每期領滿獎勵估算。標示「每期限購 2 次」的商品，上半期和下半期各限購 1 次。全年按 9 期估算，每項共 18 次。月度精選按全年 12 個月估算。依 4.0 價格與原方案週期推估。<br>
+<b>試算範圍</b>　每個儲值檔位的首儲優惠全年計 1 次，不預設年內再次重置。月相與星聲合計後只換算一次，計入武器抽數時也不會重複計算。角色與武器券不能互換。只計付費直接取得的限定抽卡資源，排除常駐券、免費獎勵、素材、實體武器與抽卡衍生收益。<br>
+<b>圖表讀法</b>　第 01 圖是累計值，第 02 圖是當前商品的每元收益及每抽成本，第 03、04 圖分別顯示變化量與百分比。相同單價合併為一段。普通儲值用於延伸曲線，線段按比例估算，實際須購買整份商品。<br>
+<b>資料來源</b>　<a href="https://forum.gamer.com.tw/C.php?bsn=74934&amp;snA=14470">巴哈姆特 4.0 日幣表（2026 年 12 月 22 日）</a> <a href="https://truth.bahamut.com.tw/s01/202612/forum/74934/209630e96a4343291ff1e65364a5ec0c.JPG">原表圖片</a> <a href="https://wuwa.icehe.life/pull-value">Wuwa Data Lab 購買週期</a> <a href="https://grecharge.com/zh-TW/blog/wuwa-top-up-cp-guide">台服上下半禮包紀錄</a> <a href="https://wutheringwaves.wiki.gg/wiki/Lunite_Subscription">月卡天數</a> <a href="https://wutheringwaves.wiki.gg/wiki/Bundles">月度禮包</a></footer>
+<script>
+'use strict'
+const products=[
+  {"name":"月相觀測卡（小月卡）","price":610,"n":12,"units":3000,"c":0,"w":0,"rule":"可續購","kind":"cycle"},
+  {"name":"寰宇頻道（大月卡）","price":1220,"n":9,"units":680,"c":5,"w":0,"rule":"每期限購 1 次","kind":"cycle"},
+  {"name":"首儲雙倍・6,480 月相","price":12000,"n":1,"units":12960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"首儲雙倍・1,980 月相","price":3680,"n":1,"units":3960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"首儲雙倍・3,280 月相","price":6100,"n":1,"units":6560,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"首儲雙倍・980 月相","price":1840,"n":1,"units":1960,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"首儲雙倍・60 月相","price":120,"n":1,"units":120,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"首儲雙倍・300 月相","price":610,"n":1,"units":600,"c":0,"w":0,"rule":"每檔位限 1 次","kind":"first"},
+  {"name":"柯林奇的浮金訂閱","price":1220,"n":18,"units":400,"c":5,"w":0,"rule":"每期限購 2 次","kind":"cycle"},
+  {"name":"柯林奇的鑄潮訂閱","price":1220,"n":18,"units":400,"c":0,"w":5,"rule":"每期限購 2 次","kind":"cycle"},
+  {"name":"柯林奇的月度精選","price":2480,"n":12,"units":500,"c":5,"w":5,"rule":"每月限 1 次","kind":"cycle"},
+  {"name":"柯林奇的浮金臻選","price":3680,"n":18,"units":500,"c":15,"w":0,"rule":"每期限購 2 次","kind":"cycle"},
+  {"name":"普通儲值・6,480 月相","price":12000,"n":0,"units":8080,"c":0,"w":0,"rule":"不限次數","kind":"regular"}
+]
+const cap=240000, gap=4000, unit=160, weaponUnit=1
+const weapon=document.querySelector('#weapon'),once=document.querySelector('#once')
+let selected=0
+function calculate(includeWeapons,includeOnce){
+ const rows=products.map(r=>{
+   const bonus=r.kind==='bonus'&&!includeOnce
+   const c=r.c-Number(bonus),w=r.w-Number(bonus)
+   const pulls=r.units/unit+c+(includeWeapons?w/weaponUnit:0)
+   return {...r,c,w,name:bonus?'真理的信標（首期）':r.name,rule:bonus?'每期限購 1 次':r.rule,pulls,cost:pulls?r.price/pulls:Infinity}
+ }).sort((a,b)=>a.cost-b.cost)
+ const regular=rows.find(r=>r.kind==='regular'),raw=[]
+ let spend=0,total=0
+ for(const r of rows){
+   const normal=r===regular
+   r.skip=r.kind==='once'&&!includeOnce?'排除一次性商品':!r.pulls?'無適用抽數':r.cost>regular.cost+1e-8?'高於普通儲值':''
+   if(r.skip)continue
+   const amount=Math.min(cap-spend,normal?cap:r.price*r.n)
+   r.status=normal?'普通儲值':amount<=0?'超出圖表範圍':amount<r.price*r.n?'部分在圖內':'納入'
+   if(amount>0){
+     const last=raw.at(-1)
+     if(last&&Math.abs(last[1]/last[2]-r.cost)<1e-8){
+       last[0]+='、'+r.name
+       last[1]+=amount
+       last[2]+=amount/r.cost
+     }else raw.push([r.name,amount,amount/r.cost])
+   }
+   if(!normal){
+     spend+=r.price*r.n
+     total+=r.pulls*r.n
+     r.spend=spend;r.total=total
+   }
+ }
+ return {rows,raw,spend,total}
+}
+function render(){
+const {rows,raw,spend,total}=calculate(weapon.checked,once.checked)
+const num=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:3}),cash=n=>'¥'+num(n)
+document.querySelector('#mode').textContent=(weapon.checked?'角色＋武器':'純角色')+'　·　'+(once.checked?'含帳號一次性商品':'排除帳號一次性商品')+'　·　各檔首儲皆計一次'+'。本頁沒有首儲以外的帳號一次性商品。'
+document.querySelector('#stats').innerHTML=[['限購商品年支出',cash(spend)],['合計等效抽數',num(total)]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')
+document.querySelector('#caption').textContent='上方統計只含單價不高於普通儲值的適用限購商品。'+(spend>cap?'全年合計超出圖表上限，圖中僅顯示至 '+cash(cap)+'。':'超過 '+cash(spend)+' 的部分按普通儲值單價估算。')
+document.querySelector('#items').innerHTML=rows.map(r=>'<tr class="'+(r.skip?'skip':'')+'">'+[r.name,r.skip||r.status,r.rule,r.n||'按需',num(r.price),num(r.units),r.c,num(r.w),num(r.pulls),r.pulls?r.cost.toFixed(2):'—',...(r.spend?[num(r.n*r.price),num(r.spend),num(r.total)]:['—','—','—'])].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')
+let x=0,y=0;
+const seg=raw.map(([name,p,v])=>{const a=x,b=y;x+=p;y+=v;return {name,a,b,x,y,m:v/p}});
+const dots=seg.slice(0,-1).map((s,i)=>{let n=seg[i+1];return {...s,n,d:n.m-s.m,r:100*(1-n.m/s.m)}});
+const fmt=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:3}),dec=n=>n.toFixed(6),pct=n=>n.toFixed(2)+'%';
+
+const $=s=>document.querySelector(s),grid=$('#grid'),body=$('tbody'),focus=$('#focus')
+let index=0,panels=[]
+const cost=s=>1/s.m,delta=t=>cost(t.n)-cost(t),rise=t=>100*(t.m/t.n.m-1)
+const titles=['累計可得抽數','累計所需支出','每 1 日圓可換得的抽數','每抽成本','每 1 日圓抽數變化','每抽成本變化','每 1 日圓抽數降幅','每抽成本漲幅']
+const units=['抽','日圓','抽／日圓','日圓／抽','抽／日圓','日圓／抽','%','%']
+const limits=[[0,1500],[0,240000],[0,.036],[0,300],[-.03,0],[0,150],[0,90],[0,360]]
+const points=t=>[t.y,t.x,t.m,cost(t),t.d,t.n?delta(t):0,t.r,t.n?rise(t):0]
+const labels=t=>[fmt(t.y)+' 抽','¥'+fmt(t.x),dec(t.m)+' → '+dec(t.n.m)+' 抽／日圓',cost(t).toFixed(2)+' → '+cost(t.n).toFixed(2)+' 日圓／抽',dec(t.d)+' 抽／日圓','+'+delta(t).toFixed(2)+' 日圓／抽',pct(t.r),pct(rise(t))]
+const runs=[]
+for(const t of dots){
+ if(!runs.length||t.x-runs.at(-1).at(-1).x>gap)runs.push([])
+ runs.at(-1).push(t)
+}
+const groups=runs.filter(run=>run.length>1).map(run=>{
+ const start=run[0],end=run.at(-1),n=end.n
+ return {run,start,end,total:{...start,n,d:n.m-start.m,r:100*(1-n.m/start.m)}}
+})
+body.innerHTML=dots.map((t,j)=>'<tr><td><button type="button" data-j="'+j+'">'+t.name+' → '+t.n.name+'</button></td><td>'+fmt(t.x)+'</td><td>'+fmt(t.y)+'</td><td>'+pct(t.r)+'</td><td>+'+delta(t).toFixed(2)+'</td><td>'+pct(rise(t))+'</td></tr>').join('')
+for(const btn of body.querySelectorAll('button'))btn.onclick=()=>pick(+btn.dataset.j)
+function pick(j){
+index=Math.max(0,Math.min(j,dots.length-1))
+const t=dots[index],v=labels(t);selected=t.x
+focus.innerHTML='<b>'+t.name+' → '+t.n.name+'</b><strong>累計 ¥'+fmt(t.x)+'，共 '+fmt(t.y)+' 抽</strong><span>單次切換　每 1 日圓抽數減少 '+v[6]+'　每抽成本增加 '+v[7]+'</span>'
+Array.from(body.rows).forEach((r,k)=>r.classList.toggle('active',k===index))
+for(const p of panels)p.mark(t,v[p.i])
+}
+function draw(){
+panels=[]
+for(let i=0;i<8;i++){
+const right=i%2,mode=Math.floor(i/2),col=right?'#b24c18':'#096780',box=grid.children[i],svg=box.querySelector('svg'),out=box.querySelector('output')
+const w=Math.max(245,Math.floor(svg.getBoundingClientRect().width)),L=57,R=w-38,T=15,B=159
+const [a,b]=limits[i],top=right?1500:cap,get=t=>right?t.y:t.x,X=u=>L+(R-L)*u/top,Y=v=>B-(B-T)*(v-a)/(b-a)
+const line=(x,y,u,v,c='#dce5ec',width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+width+'"/>'
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'
+let html='',n=i===4||i===5?5:3
+for(let k=0;k<=n;k++){let v=a+(b-a)*k/n;html+=line(L,Y(v),R,Y(v),'#dce5ec')+text(L-7,Y(v)+4,fmt(v),'end')}
+const steps=w<350?2:w<530?3:6, ticks=Array.from({length:steps+1},(_,k)=>top*k/steps)
+for(let u of ticks)html+=text(X(u),180,(right&&u===top?fmt(+u.toFixed(1)):fmt(u)))
+html+=text((L+R)/2,204,right?'累計等效抽數（抽）':'累計儲值金額（日圓）')
+if(mode<2){
+let path=mode?'M'+L+' '+Y(points(seg[0])[i]):'M'+L+' '+Y(0)
+for(const s of seg)path+=mode?' V'+Y(points(s)[i])+' H'+X(get(s)):' L'+X(get(s))+' '+Y(points(s)[i])
+html+='<path d="'+path+'" stroke="'+col+'" fill="none" stroke-width="2.5"/>'
+}else{
+ for(const g of groups){
+ const left=X(get(g.start)),end=X(get(g.end)),y=Y(points(g.total)[i]),zero=Y(0)
+ html+='<rect class="groupBand" x="'+left+'" y="'+Math.min(y,zero)+'" width="'+(end-left)+'" height="'+Math.abs(y-zero)+'" fill="#8952c9" fill-opacity=".32"><title>'+(right?fmt(g.start.y)+'–'+fmt(g.end.y)+' 抽':fmt(g.start.x)+'–'+fmt(g.end.x)+' 日圓')+' · 區間變化 '+labels(g.total)[i]+'</title></rect>'+line(left,y,end,y,'#6b36a8',2.5)
+ }
+ for(const d of dots){const u=X(get(d)),v=Y(points(d)[i]);html+=line(u,Y(0),u,v,col,1.4)+circle(u,v,2.3,col)}
+}
+svg.setAttribute('viewBox','0 0 '+w+' 212')
+svg.innerHTML=html+'<g class="marker"></g>'
+const marker=svg.querySelector('.marker')
+function mark(t,label){
+out.textContent=(mode===1?'切換前 → 切換後　':mode===2?'單次變化　':mode===3?(right?'單次上漲　':'單次下降　'):'')+label
+if(mode>=2){
+const g=groups.find(g=>g.run.includes(t))
+box.querySelector('.groupRead').textContent=g?(right?fmt(g.start.y)+'–'+fmt(g.end.y)+' 抽':fmt(g.start.x)+'–'+fmt(g.end.x)+' 日圓')+' · '+g.run.length+' 次切換'+(mode===3?(right?'累計上漲 ':'累計下降 '):'累計變化 ')+labels(g.total)[i]:'此處只有一次切換，圖中只顯示細線。'
+}
+const u=X(get(t)),v=Y(points(t)[i])
+marker.innerHTML='<path stroke="#243c52" stroke-dasharray="4 3" d="M'+u+' '+T+'V'+B+'"/>'+circle(u,v,6,'#172c40')+circle(u,v,3.5,'#ffdc85')+(mode===1?circle(u,Y(points(t.n)[i]),4,'#172c40'):'')
+}
+function locate(e){
+const rect=svg.getBoundingClientRect(),u=(e.clientX-rect.left)*w/rect.width
+let j=0;dots.forEach((t,k)=>{if(Math.abs(X(get(t))-u)<Math.abs(X(get(dots[j]))-u))j=k})
+if(j!==index)pick(j)
+}
+svg.onpointermove=e=>{if(e.pointerType==='mouse')locate(e)}
+svg.onclick=locate
+panels.push({i,mark})
+}
+pick(dots.reduce((a,d,i)=>Math.abs(d.x-selected)<Math.abs(dots[a].x-selected)?i:a,0))
+}
+grid.innerHTML=titles.map((t,i)=>'<section style="--c:'+(i%2?'#a34112':'#096780')+'"><h2>0'+(Math.floor(i/2)+1)+'　'+t+'（'+units[i]+'）</h2><output></output>'+(i>=4?'<div class="groupRead" style="color:#663399;font-weight:600"></div>':'')+'<svg role="img" aria-label="'+t+'"></svg></section>').join('')
+document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(index+(e.key==='ArrowLeft'?-1:1))}}
+draw();window.onresize=draw
+
+}
+for(const input of [weapon,once]){
+ const key='gacha-cost.v1.'+input.id
+ try{input.checked=localStorage.getItem(key)!=='0'}catch{}
+ input.onchange=()=>{try{localStorage.setItem(key,input.checked?'1':'0')}catch{} render()}
+}
+render()
+
+// Horizontal overflow confines CSS sticky positioning, so move the original headers with the page.
+const tables=[...document.querySelectorAll('.scroll table')]
+function alignHeaders(){
+ const bar=document.querySelector('#focus')
+ const top=getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0
+ const offsets=tables.map(table=>{
+  const rect=table.getBoundingClientRect()
+  return Math.max(0,Math.min(top-rect.top,rect.height-table.tHead.offsetHeight))
+ })
+ tables.forEach((table,i)=>{
+  table.tHead.style.transform=offsets[i]?'translateY('+offsets[i]+'px)':''
+ })
+}
+window.addEventListener('scroll',alignHeaders,{passive:true})
+window.addEventListener('resize',alignHeaders)
+const layoutObserver=new ResizeObserver(alignHeaders)
+for(const el of [document.body,document.querySelector('#focus'),...tables])layoutObserver.observe(el)
+alignHeaders()
+</script></body></html>
