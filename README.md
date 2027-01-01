@@ -2,7 +2,7 @@
 
 比較不同年度儲值預算可取得的抽數，分析月卡、通行證、限購禮包及首儲優惠耗盡後的每抽成本變化，協助玩家規劃儲值預算。
 
-### 🌐 [前往分析網站 ↗](https://gacha-cost.sora-kotori-phone.workers.dev/)
+### 🌐 [前往分析網站 ↗](https://gacha-cost.sorakotori.com/)
 
 ## 收錄遊戲
 
