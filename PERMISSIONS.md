@@ -89,7 +89,9 @@ Cloudflare 透過官方 GitHub App 連接儲存庫，接收分支更新、取得
 
 預覽分支建置和預覽網址是兩個獨立開關。前者控制是否執行建置，後者控制預覽網址是否可用。
 
-Wrangler 會讀取實際建置分支的 [wrangler.jsonc](wrangler.jsonc)。預覽命令要求頂層有 `previews` 區塊。本站預覽沿用頂層的靜態檔案設定，因此區塊內可留空。發布目錄以 `assets.directory` 為準，根目錄的維護文件不會隨網站發布，但仍可從公開儲存庫讀取。
+Wrangler 的預覽命令需要頂層 `previews` 區塊。本站讓預覽與正式部署共用靜態檔案設定，確保兩者從相同的相對路徑讀取各自分支的網站檔案。這樣調整發布目錄時只需修改一處，無須另設預覽專用目錄。實際設定請參閱建置分支的 [wrangler.jsonc](wrangler.jsonc)。
+
+根目錄的維護文件位於網站發布範圍之外，但仍可從公開儲存庫讀取。
 
 ### 參考資料
 
@@ -214,7 +216,7 @@ http_headers = { Authorization = "Bearer <CLOUDFLARE_API_TOKEN>" }
 | --- | --- | --- |
 | MCP 啟動時出現 `403 Forbidden` | User API Token 缺少使用者資料讀取權限 | 在原 Token 加入 User policy 的 User Details Read，確認 MCP 可載入且 `whoami` 回傳使用者身分。 |
 | 能讀取 Worker 設定，但建置狀態與日誌回傳 `401 Invalid token` | 使用 Account API Token 查詢 Workers Builds | 改用 User API Token，對同一筆建置重查狀態與日誌。 |
-| `npx wrangler preview` 回報缺少 `previews` 區塊 | 實際建置的分支沒有必要設定 | 在該分支的 `wrangler.jsonc` 頂層新增 `"previews": {}`。推送後核對新提交的部署結果。 |
+| 預覽命令回報缺少 `previews` 區塊 | Cloudflare 建置的提交尚未包含預覽設定 | 依[第 4.3 節](#43-部署設定)檢查該提交的設定檔。若修正已合併至 `main`，將修正同步至預覽分支，再核對新提交的部署結果。 |
 
 ### 如何確認預覽修正生效
 
